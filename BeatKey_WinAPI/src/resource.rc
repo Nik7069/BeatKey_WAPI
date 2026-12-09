@@ -1,0 +1,44 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "Файл"
+    BEGIN
+        MENUITEM "Загрузить карту", IDM_LOAD_MAP
+        MENUITEM "Начать игру",     IDM_PLAY_GAME
+    END
+    POPUP "Настройки"
+    BEGIN
+        MENUITEM "Звуки и бинды",   IDM_SETTINGS
+    END
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 260, 215
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Настройки"
+FONT 9, "Segoe UI"
+BEGIN
+    GROUPBOX        "Звук", -1, 10, 8, 240, 96
+    LTEXT           "Громкость hit:", -1, 20, 26, 80, 12
+    CONTROL         "", IDC_HIT_SLIDER, TRACKBAR_CLASSW, TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 105, 22, 135, 20
+
+    LTEXT           "Громкость miss:", -1, 20, 52, 80, 12
+    CONTROL         "", IDC_MISS_SLIDER, TRACKBAR_CLASSW, TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 105, 48, 135, 20
+
+    LTEXT           "Громкость музыки:", -1, 20, 78, 80, 12
+    CONTROL         "", IDC_MUSIC_SLIDER, TRACKBAR_CLASSW, TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 105, 74, 135, 20
+
+    GROUPBOX        "Управление", -1, 10, 112, 240, 68
+    LTEXT           "Основная клавиша:", -1, 20, 132, 95, 12
+    PUSHBUTTON      "Пробел", IDC_PRIMARY_KEY, 125, 128, 115, 18, WS_TABSTOP
+
+    LTEXT           "Дополнительная клавиша:", -1, 20, 156, 95, 12
+    PUSHBUTTON      "X", IDC_SECONDARY_KEY, 125, 152, 115, 18, WS_TABSTOP
+
+    PUSHBUTTON      "OK", IDOK, 90, 190, 50, 16, WS_TABSTOP
+    PUSHBUTTON      "Применить", IDC_APPLY, 145, 190, 50, 16, WS_TABSTOP
+    PUSHBUTTON      "Отмена", IDCANCEL, 200, 190, 50, 16, WS_TABSTOP
+END
